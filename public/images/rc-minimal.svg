@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" fill="#dbc397">
+  <title>Remnant Cutz</title>
+  <g fill="none" stroke="#c9aa74" stroke-width="2.3" stroke-linejoin="round">
+    <path d="M33 20 29 6 42 14 50 2 58 14 71 6 67 20"/>
+    <path d="M50 21 Q70 29 92 27 V49 C92 76 75 94 50 106 C25 94 8 76 8 49 V27 Q30 29 50 21Z"/>
+  </g>
+  <path fill-rule="evenodd" d="M18 38H33C50 38 51 55 37 58C43 63 45 79 64 81V82C40 83 40 60 32 59H29V71Q29 74 35 74V75H18V74Q23 74 23 71V42Q23 39 18 39ZM29 40V57H32C44 57 43 40 33 40Z"/>
+  <path d="M79 38V50H78C76 43 73 39 67 39C53 39 53 74 67 74C74 74 77 69 79 62H80L79 73Q73 76 67 76C44 76 44 37 67 37Q72 37 76 39Q78 40 78 38Z"/>
+</svg>
