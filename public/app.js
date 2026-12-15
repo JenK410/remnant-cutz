@@ -14,7 +14,7 @@ async function loadServices(){
     serviceData=services;
     if(grid){
       const pics={'haircut-beard':'/images/haircut.jpg','bald-beard':'/images/bald-beard.jpg','cutz':'/images/cutz.jpg'},labels=['THE FULL LOOK','THE REFINED FINISH','THE CUT'];
-      grid.innerHTML=services.map((s,i)=>`<article class="service-card"><img src="${pics[s.id]||pics.cutz}" alt="${safe(s.name)} at Remnant Cutz"><div class="service-info"><span class="service-index">0${i+1} / ${labels[i]||'THE SERVICE'}</span><h3>${safe(s.name)}</h3><p>${safe(s.description)}</p><div class="service-foot"><span>Starting at <b>$${Number(s.starting_price).toFixed(0)}</b></span><a href="/booking?service=${encodeURIComponent(s.id)}" aria-label="Request a ${safe(s.name)} appointment"></a></div></div></article>`).join('');
+      grid.innerHTML=services.map((s,i)=>`<article class="service-card"><img src="${pics[s.id]||pics.cutz}" alt="${safe(s.name)} at Remnant Cutz"><div class="service-info"><span class="service-index">0${i+1} / ${labels[i]||'THE SERVICE'}</span><h3>${safe(s.name)}</h3><p>${safe(s.description)}</p><div class="service-foot"><span>Starting at <b>$${Number(s.starting_price).toFixed(0)}</b></span><a href="https://jonthebarber4.booksy.com/a/" aria-label="Request a ${safe(s.name)} appointment"></a></div></div></article>`).join('');
     }
     if(serviceSelect){
       for(const s of services){const o=document.createElement('option');o.value=s.id;o.textContent=`${s.name} · from $${Number(s.starting_price).toFixed(0)}`;serviceSelect.append(o)}

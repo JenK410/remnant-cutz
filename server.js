@@ -16,6 +16,7 @@ let TZ = process.env.BUSINESS_TIMEZONE || 'America/Chicago';
 app.disable('x-powered-by');
 app.use(helmet({ contentSecurityPolicy: { directives: { defaultSrc:["'self'"], imgSrc:["'self'","data:"], styleSrc:["'self'","'unsafe-inline'","https://fonts.googleapis.com"], fontSrc:["'self'","https://fonts.gstatic.com"], scriptSrc:["'self'"], connectSrc:["'self'"] }}}));
 app.use(express.json({limit:'16kb'}));
+app.get(['/booking','/booking.html'], (req,res)=>res.redirect(302,'https://jonthebarber4.booksy.com/a/'));
 app.use(express.static(path.join(__dirname,'public'), { extensions:['html'] }));
 
 const sha = x => crypto.createHash('sha256').update(x).digest('hex');
