@@ -5,7 +5,9 @@
   "description": "Remnant Cutz public site and private appointment management",
   "scripts": {
     "start": "node server.js",
-    "owner:create": "node scripts/create-owner.js"
+    "owner:create": "node scripts/create-owner.js",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
   },
   "engines": {
     "node": ">=20"
@@ -16,5 +18,8 @@
     "helmet": "^8.1.0",
     "nodemailer": "^10.6.7",
     "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
   }
 }
