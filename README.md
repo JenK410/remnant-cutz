@@ -10,7 +10,7 @@ Requirements: Node.js 20+, PostgreSQL 14+, and permission to install the Postgre
 2. Copy `.env.example` to `.env` and set `DATABASE_URL`, the production site origin/timezone.
 3. Apply the schema: `psql "$DATABASE_URL" -f db/schema.sql`.
 4. Install and run: `npm install` then `npm start`.
-5. In a separate shell with the same environment, create or reset June's private owner account: `npm run owner:create`. The default owner email is `Remnantcutz@gmail.com`. The command prints a one-time setup link for the owner to choose their first password; the password is stored as a one-way hash. Set `APP_ORIGIN` so the link points at the deployed app. This is an administrative CLI setup; there is no public registration route.
+5. In a separate shell with the same environment, create or reset Jun's private owner account: `npm run owner:create`. The default owner email is `remnantcutz@gmail.com`. The command prints a one-time setup link for the owner to choose their first password; the password is stored as a one-way hash. Set `APP_ORIGIN` so the link points at the deployed app. This is an administrative CLI setup; there is no public registration route.
 6. Open `/` for the public site and `/owner` for the private sign-in.
 
 For a public deployment, connect the GitHub repository to Vercel and attach a Neon PostgreSQL database. Configure `DATABASE_URL`, `NODE_ENV=production`, `APP_ORIGIN`, and `BUSINESS_TIMEZONE=America/Chicago` in the Vercel project. The application exports its Express instance for serverless hosting while retaining `npm start` for local use. Configure either SMTP variables or `RESEND_API_KEY` and `RESEND_FROM` for email. Configure `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_FROM_NUMBER` for owner SMS; set the owner's email and mobile number in Business settings. The owner can review requests on the separate Pending requests page and approve or decline them. Services can be added and edited from Services & prices.
@@ -32,7 +32,7 @@ The owner workspace uses distinct linked pages for pending requests, appointment
 ## Deployment configuration still required
 
 - PostgreSQL connection and deployment host/domain.
-- June's owner account, created with the CLI.
+- Jun's owner account, created with the CLI.
 - Email provider credentials and verified sender address (SMTP or Resend).
 - Twilio credentials, a Twilio sender number, and the owner's mobile number for SMS alerts.
 - Confirm the street address, business phone, and customer cancellation policy. The supplied brief contains Huntsville but no street address or business phone, so the site does not invent either.

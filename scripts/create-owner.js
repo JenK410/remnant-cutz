@@ -7,8 +7,8 @@ const { stdin: input, stdout: output } = require('node:process');
 async function main(){
   if(!process.env.DATABASE_URL) throw new Error('Set DATABASE_URL before creating the owner account.');
   const rl=readline.createInterface({input,output});
-  const name=(await rl.question('Owner display name (default June): ')).trim()||'June';
-  const email=((await rl.question('Owner email (default Remnantcutz@gmail.com): ')).trim()||'Remnantcutz@gmail.com').toLowerCase();
+  const name=(await rl.question('Owner display name (default Jun): ')).trim()||'Jun';
+  const email=((await rl.question('Owner email (default remnantcutz@gmail.com): ')).trim()||'remnantcutz@gmail.com').toLowerCase();
   rl.close();
   if(!/^\S+@\S+\.\S+$/.test(email))throw new Error('Enter a valid email.');
   const pool=new Pool({connectionString:process.env.DATABASE_URL});
