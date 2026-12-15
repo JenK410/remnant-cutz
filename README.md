@@ -10,7 +10,7 @@ Requirements: Node.js 20+, PostgreSQL 14+, and permission to install the Postgre
 2. Copy `.env.example` to `.env` and set `DATABASE_URL`, the production site origin/timezone.
 3. Apply the schema: `psql "$DATABASE_URL" -f db/schema.sql`.
 4. Install and run: `npm install` then `npm start`.
-5. In a separate shell with the same environment, create June's private owner account: `npm run owner:create`. This is an administrative CLI setup; there is no public registration route.
+5. In a separate shell with the same environment, create or update June's private owner account: `npm run owner:create`. The default owner email is `Remnantcutz@gmail.com`; for an existing account, leave the password blank to keep it unchanged. This is an administrative CLI setup; there is no public registration route.
 6. Open `/` for the public site and `/owner` for the private sign-in.
 
 For production, set `NODE_ENV=production`, use HTTPS, set `APP_ORIGIN`, use a managed PostgreSQL service with backups, and configure SMTP variables to enable transactional email. The app sends a request receipt to the customer and an owner alert; it sends owner status changes to the customer. No email is sent until SMTP is configured. SMS, password reset, contact form, and scheduled reminder delivery still need provider integrations before they can be called operational.
