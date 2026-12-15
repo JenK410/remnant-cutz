@@ -113,3 +113,27 @@ body{background:#11100f url('/images/black-gold-marble-royal.png') center top/11
 
 @media(max-width:900px){.site-header .brand-mark{width:68px;height:62px}.site-header .brand{gap:6px}}
 @media(max-width:380px){.site-header .brand-mark{width:64px;height:58px}.site-header .brand-copy b{font-size:12px}.site-header{padding-inline:12px}}
+
+/* Public typography */
+:root{--muted:#c6bba8}
+body{font-size:16px}
+.navigation>a:not(.button),.button,.instagram-button,.contact-meta a{font-size:15px;letter-spacing:.02em}
+.button-small{font-size:14px;padding-inline:19px}
+.brand-copy small,.footer-brand .brand-copy small,.image-caption span,.hero-rail,.service-index,.portfolio-tile figcaption span,.photo-label,.standard-signature,.contact-meta span,.contact-meta small{font-size:12px;letter-spacing:.08em;line-height:1.45}
+.eyebrow,.hero .eyebrow,.appointment-note,.manifesto-bottom,.service-foot,footer,.footer-contact{font-size:14px;letter-spacing:.03em}
+.hero-text,.section-intro,.service-info>p,.contact-visit>p:not(.eyebrow),.faq-list details p,.about-copy>p:not(.eyebrow):not(.about-lead){font-size:16px;line-height:1.65}
+.policy-note,.hours-row{font-size:15px;line-height:1.6}
+.section-intro{max-width:340px}
+.service-index{color:var(--gold)}
+footer{flex-wrap:wrap;gap:22px}
+footer a{color:var(--ivory)}
+.footer-contact{overflow-wrap:anywhere}
+
+@media(max-width:1100px){.navigation{gap:13px}.navigation>a:not(.button){font-size:14px}.site-header{padding-inline:3%}}
+@media(max-width:960px){footer{display:flex;flex-wrap:wrap;justify-content:space-between}}
+@media(max-width:760px){.navigation>a:not(.button){font-size:16px}.service-foot{flex-wrap:wrap}.service-card{grid-template-columns:19px 72px minmax(0,1fr);column-gap:9px}.site-header{padding-inline:4%}}
+
+.booking-heading>p:not(.eyebrow),.hours-list .field-hint{font-size:16px;line-height:1.65}
+.hero h1{font-size:clamp(48px,7.2vw,110px);line-height:1.02}
+.hero h1 em{margin-left:0}
+@media(max-width:760px){.hero h1{font-size:clamp(36px,13vw,76px)}}
