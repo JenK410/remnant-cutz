@@ -87,3 +87,10 @@ ALTER TABLE notification_settings ADD COLUMN IF NOT EXISTS owner_phone text NOT 
 ALTER TABLE notification_settings ADD COLUMN IF NOT EXISTS email_enabled boolean NOT NULL DEFAULT true;
 ALTER TABLE notification_settings ADD COLUMN IF NOT EXISTS sms_enabled boolean NOT NULL DEFAULT false;
 INSERT INTO notification_settings(id) VALUES(1) ON CONFLICT DO NOTHING;
+CREATE TABLE IF NOT EXISTS owner_push_subscriptions (
+  id bigserial PRIMARY KEY,
+  owner_id bigint NOT NULL REFERENCES owner_profiles(id) ON DELETE CASCADE,
+  endpoint text NOT NULL UNIQUE,
+  subscription jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);

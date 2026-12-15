@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#11100f"/>
+  <path d="M256 36 438 100v176c0 105-65 163-182 207C139 439 74 381 74 276V100Z" fill="#17130f" stroke="#d4af62" stroke-width="16"/>
+  <path d="M256 70 405 122v151c0 85-51 132-149 171-98-39-149-86-149-171V122Z" fill="none" stroke="#a98643" stroke-width="8"/>
+  <text x="256" y="300" text-anchor="middle" fill="#d4af62" font-family="Georgia,serif" font-size="166">RC</text>
+</svg>

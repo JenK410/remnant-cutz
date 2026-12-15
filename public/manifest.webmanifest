@@ -1,0 +1,12 @@
+{
+  "name": "Remnant Cutz Owner Alerts",
+  "short_name": "Remnant Cutz",
+  "start_url": "/owner?page=settings",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#11100f",
+  "theme_color": "#11100f",
+  "icons": [
+    { "src": "/images/push-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

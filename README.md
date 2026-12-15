@@ -13,7 +13,7 @@ Requirements: Node.js 20+, PostgreSQL 14+, and permission to install the Postgre
 5. In a separate shell with the same environment, create or reset Jun's private owner account: `npm run owner:create`. The default owner email is `remnantcutz@gmail.com`. The command prints a one-time setup link for the owner to choose their first password; the password is stored as a one-way hash. Set `APP_ORIGIN` so the link points at the deployed app. This is an administrative CLI setup; there is no public registration route.
 6. Open `/` for the public site and `/owner` for the private sign-in.
 
-For a public deployment, connect the GitHub repository to Vercel and attach a Neon PostgreSQL database. Configure `DATABASE_URL`, `NODE_ENV=production`, `APP_ORIGIN`, and `BUSINESS_TIMEZONE=America/Chicago` in the Vercel project. The application exports its Express instance for serverless hosting while retaining `npm start` for local use. Configure either SMTP variables or `RESEND_API_KEY` and `RESEND_FROM` for email. Configure `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_FROM_NUMBER` for owner SMS; set the owner's email and mobile number in Business settings. The owner can review requests on the separate Pending requests page and approve or decline them. Services can be added and edited from Services & prices.
+For a public deployment, connect the GitHub repository to Vercel and attach a Neon PostgreSQL database. Configure `DATABASE_URL`, `NODE_ENV=production`, `APP_ORIGIN`, and `BUSINESS_TIMEZONE=America/Chicago` in the Vercel project. The application exports its Express instance for serverless hosting while retaining `npm start` for local use. Configure either SMTP variables or `RESEND_API_KEY` and `RESEND_FROM` for email. Configure `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `VAPID_SUBJECT` for free owner browser push alerts. The owner subscribes each device from Business settings; iPhone users must add the site to the Home Screen before enabling push. The owner can review requests on the separate Pending requests page and approve or decline them. Services can be added and edited from Services & prices.
 
 For an existing Neon database, apply `db/add-service-management-notifications.sql` to add the owner phone field and set the owner alert address before deploying this change. The app sends a booking receipt to the customer and alerts the owner through whichever provider is enabled. Owner approval and decline emails use the same configured email provider.
 
@@ -34,7 +34,7 @@ The owner workspace uses distinct linked pages for pending requests, appointment
 - PostgreSQL connection and deployment host/domain.
 - Jun's owner account, created with the CLI.
 - Email provider credentials and verified sender address (SMTP or Resend).
-- Twilio credentials, a Twilio sender number, and the owner's mobile number for SMS alerts.
+- VAPID keys and an owner device subscription for free web-push alerts.
 - Confirm the street address, business phone, and customer cancellation policy. The supplied brief contains Huntsville but no street address or business phone, so the site does not invent either.
 - Password reset delivery, scheduled appointment reminders, and rescheduling/customer cancellation flows are not implemented in this first cut.
 
