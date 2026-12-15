@@ -3,6 +3,7 @@
   "regions": ["cle1"],
   "functions": {
     "server.js": {
+      "runtime": "nodejs22.x",
       "maxDuration": 30
     }
   }
