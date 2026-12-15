@@ -15,6 +15,8 @@ Requirements: Node.js 20+, PostgreSQL 14+, and permission to install the Postgre
 
 For a public deployment, connect the GitHub repository to Vercel and attach a Neon PostgreSQL database. Configure `DATABASE_URL`, `NODE_ENV=production`, `APP_ORIGIN`, and `BUSINESS_TIMEZONE=America/Chicago` in the Vercel project. The application exports its Express instance for serverless hosting while retaining `npm start` for local use. Configure SMTP variables to enable transactional email. The app sends a request receipt to the customer and an owner alert; it sends owner status changes to the customer. No email is sent until SMTP is configured. SMS, password reset, contact form, and scheduled reminder delivery still need provider integrations before they can be called operational.
 
+`vercel.json` deploys the Express application in the US East region close to the configured Neon database.
+
 ## Scheduling behavior
 
 Configured hours: Sunday 8 AM–2 PM; Monday 10 AM–2 PM and 3 PM–7 PM; Tuesday closed; Wednesday 10 AM–2 PM and 3 PM–7:30 PM; Thursday 9 AM–2 PM and 3 PM–9 PM; Friday 9 AM–2 PM and 3 PM–10 PM; Saturday closed. Prices: Cutz from $50, Bald Head & Beard from $55, Haircuts & Beard from $65. The owner can change each weekday, block date/time ranges, set lead time and the advance booking window, and change the timezone. Availability is computed server-side. Pending requests reserve their intervals and expire based on the configured age when the availability endpoint is next used. Confirmed requests continue to reserve time. Declined and cancelled requests release it. The PostgreSQL exclusion constraint is the final concurrent-booking guard.
