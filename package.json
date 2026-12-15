@@ -1,0 +1,20 @@
+{
+  "name": "remnant-cutz-booking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remnant Cutz public site and private appointment management",
+  "scripts": {
+    "start": "node server.js",
+    "owner:create": "node scripts/create-owner.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "nodemailer": "^10.6.7",
+    "pg": "^8.16.3"
+  }
+}
