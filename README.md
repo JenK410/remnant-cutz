@@ -13,7 +13,9 @@ Requirements: Node.js 20+, PostgreSQL 14+, and permission to install the Postgre
 5. In a separate shell with the same environment, create or reset June's private owner account: `npm run owner:create`. The default owner email is `Remnantcutz@gmail.com`. The command prints a one-time setup link for the owner to choose their first password; the password is stored as a one-way hash. Set `APP_ORIGIN` so the link points at the deployed app. This is an administrative CLI setup; there is no public registration route.
 6. Open `/` for the public site and `/owner` for the private sign-in.
 
-For a public deployment, connect the GitHub repository to Vercel and attach a Neon PostgreSQL database. Configure `DATABASE_URL`, `NODE_ENV=production`, `APP_ORIGIN`, and `BUSINESS_TIMEZONE=America/Chicago` in the Vercel project. The application exports its Express instance for serverless hosting while retaining `npm start` for local use. Configure SMTP variables to enable transactional email. The app sends a request receipt to the customer and an owner alert; it sends owner status changes to the customer. No email is sent until SMTP is configured. SMS, password reset, contact form, and scheduled reminder delivery still need provider integrations before they can be called operational.
+For a public deployment, connect the GitHub repository to Vercel and attach a Neon PostgreSQL database. Configure `DATABASE_URL`, `NODE_ENV=production`, `APP_ORIGIN`, and `BUSINESS_TIMEZONE=America/Chicago` in the Vercel project. The application exports its Express instance for serverless hosting while retaining `npm start` for local use. Configure either SMTP variables or `RESEND_API_KEY` and `RESEND_FROM` for email. Configure `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_FROM_NUMBER` for owner SMS; set the owner's email and mobile number in Business settings. The owner can review requests on the separate Pending requests page and approve or decline them. Services can be added and edited from Services & prices.
+
+For an existing Neon database, apply `db/add-service-management-notifications.sql` to add the owner phone field and set the owner alert address before deploying this change. The app sends a booking receipt to the customer and alerts the owner through whichever provider is enabled. Owner approval and decline emails use the same configured email provider.
 
 `vercel.json` deploys the Express application in the US East region close to the configured Neon database.
 
@@ -21,7 +23,7 @@ For a public deployment, connect the GitHub repository to Vercel and attach a Ne
 
 Configured hours: Sunday 8 AM–2 PM; Monday 10 AM–2 PM and 3 PM–7 PM; Tuesday closed; Wednesday 10 AM–2 PM and 3 PM–7:30 PM; Thursday 9 AM–2 PM and 3 PM–9 PM; Friday 9 AM–2 PM and 3 PM–10 PM; Saturday closed. Prices: Cutz from $50, Bald Head & Beard from $55, Haircuts & Beard from $65. The owner can change each weekday, block date/time ranges, set lead time and the advance booking window, and change the timezone. Availability is computed server-side. Pending requests reserve their intervals and expire based on the configured age when the availability endpoint is next used. Confirmed requests continue to reserve time. Declined and cancelled requests release it. The PostgreSQL exclusion constraint is the final concurrent-booking guard.
 
-The owner workspace uses distinct linked pages for appointments, schedule, service pricing, and business settings. It can review requests and update their status, configure split weekly hours and date/time closures, and edit public service names, descriptions, starting prices, and visibility. Appointment duration, reset buffer, booking notice/window, time zone, shop identity, and policy are configurable. Duration and buffer feed into availability generation and the server booking checks. Appointment records and owner notes are only returned after a server-authorized owner session. Public endpoints expose active service descriptions and unoccupied time labels only.
+The owner workspace uses distinct linked pages for pending requests, appointments, schedule, service pricing, and business settings. It can approve or decline pending requests, configure split weekly hours and date/time closures, add public services, and edit service names, descriptions, starting prices, and visibility. Appointment duration, reset buffer, booking notice/window, time zone, shop identity, and policy are configurable. Duration and buffer feed into availability generation and the server booking checks. Appointment records and owner notes are only returned after a server-authorized owner session. Public endpoints expose active service descriptions and unoccupied time labels only.
 
 ## Static public site
 
@@ -31,8 +33,8 @@ The owner workspace uses distinct linked pages for appointments, schedule, servi
 
 - PostgreSQL connection and deployment host/domain.
 - June's owner account, created with the CLI.
-- SMTP provider credentials and verified sender address for transactional email.
-- SMS provider integration if text notifications are desired.
+- Email provider credentials and verified sender address (SMTP or Resend).
+- Twilio credentials, a Twilio sender number, and the owner's mobile number for SMS alerts.
 - Confirm the street address, business phone, and customer cancellation policy. The supplied brief contains Huntsville but no street address or business phone, so the site does not invent either.
 - Password reset delivery, scheduled appointment reminders, and rescheduling/customer cancellation flows are not implemented in this first cut.
 
