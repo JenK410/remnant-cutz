@@ -29,12 +29,16 @@ CREATE INDEX IF NOT EXISTS sessions_expiry_idx ON sessions(expires_at);
 CREATE TABLE IF NOT EXISTS business_settings (
   id integer PRIMARY KEY DEFAULT 1 CHECK (id=1), business_name text NOT NULL DEFAULT 'Remnant Cutz',
   barber_name text NOT NULL DEFAULT 'June', timezone text NOT NULL DEFAULT 'America/Chicago',
-  appointment_duration integer NOT NULL DEFAULT 90 CHECK (appointment_duration=90),
-  buffer_minutes integer NOT NULL DEFAULT 15 CHECK (buffer_minutes=15),
+  appointment_duration integer NOT NULL DEFAULT 90 CHECK (appointment_duration BETWEEN 15 AND 240),
+  buffer_minutes integer NOT NULL DEFAULT 15 CHECK (buffer_minutes BETWEEN 0 AND 120),
   minimum_notice_hours integer NOT NULL DEFAULT 12, maximum_advance_days integer NOT NULL DEFAULT 60,
   pending_expiration_minutes integer NOT NULL DEFAULT 1440,
   policy text NOT NULL DEFAULT 'Appointment requests are reviewed by June. Your time is reserved once confirmed. Please provide notice if you need to cancel.'
 );
+ALTER TABLE business_settings DROP CONSTRAINT IF EXISTS business_settings_appointment_duration_check;
+ALTER TABLE business_settings DROP CONSTRAINT IF EXISTS business_settings_buffer_minutes_check;
+ALTER TABLE business_settings ADD CONSTRAINT business_settings_appointment_duration_check CHECK (appointment_duration BETWEEN 15 AND 240);
+ALTER TABLE business_settings ADD CONSTRAINT business_settings_buffer_minutes_check CHECK (buffer_minutes BETWEEN 0 AND 120);
 INSERT INTO business_settings(id) VALUES(1) ON CONFLICT DO NOTHING;
 CREATE TABLE IF NOT EXISTS business_hours (
   day_of_week integer PRIMARY KEY CHECK(day_of_week BETWEEN 0 AND 6),
