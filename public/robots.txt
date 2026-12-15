@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /owner
 Disallow: /api/owner/
-Sitemap: https://remnantcutz.com/sitemap.xml
+Sitemap: https://www.remnantcutz.com/sitemap.xml

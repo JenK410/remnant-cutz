@@ -47,7 +47,7 @@ app.post('/api/login', async(req,res,next)=>{
 app.post('/api/owner/setup-password',async(req,res,next)=>{
   try{
     const email=String(req.body.email||'').trim().toLowerCase(),token=String(req.body.token||''),password=String(req.body.password||'');
-    if(!/^\S+@\S+\.\S+$/.test(email)||token.length<32||password.length<16)return res.status(400).json({error:'Enter the owner email, setup link, and a password with at least 16 characters.'});
+    if(!/^\S+@\S+\.\S+$/.test(email)||token.length<32||password.length<8)return res.status(400).json({error:'Enter the owner email, setup link, and a password with at least 8 characters.'});
     const salt=crypto.randomBytes(16),hash=await new Promise((resolve,reject)=>crypto.scrypt(password,salt,64,(e,k)=>e?reject(e):resolve(k)));
     const updated=await pool.query('UPDATE owner_profiles SET password_hash=$1,setup_token_hash=NULL,setup_token_expires_at=NULL WHERE email=$2 AND setup_token_hash=$3 AND setup_token_expires_at>now() RETURNING id',[`${salt.toString('hex')}:${hash.toString('hex')}`,email,sha(token)]);
     if(!updated.rowCount)return res.status(400).json({error:'This setup link is invalid or already used. Ask the site owner for a new link.'});
