@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "engines": { "node": "22.x" },
   "regions": ["cle1"],
   "functions": {
     "server.js": {
-      "runtime": "nodejs22.x",
       "maxDuration": 30
     }
   }
