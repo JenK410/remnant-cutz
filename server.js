@@ -97,7 +97,7 @@ app.get('/api/calendar',async(req,res)=>{
       if(slots.length)available.push({date,label:new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'long',day:'numeric'}).format(new Date(`${date}T12:00:00Z`)),slots});
     }
     res.json({dates:available});
-  }catch(e){const role=await pool.query('SELECT current_user').then(q=>q.rows[0]?.current_user).catch(()=>'(unavailable)');console.error('Calendar lookup failed:',e.message,'database role:',role);res.status(503).json({error:'Live availability is temporarily unavailable. Please try again shortly.'})}
+  }catch(e){console.error('Calendar lookup failed:',e.message);res.status(503).json({error:'Live availability is temporarily unavailable. Please try again shortly.'})}
 });
 app.get('/api/availability',async(req,res,next)=>{
   try { const date=String(req.query.date||''); if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return res.status(400).json({error:'Choose a valid date'});
