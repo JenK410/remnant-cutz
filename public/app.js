@@ -37,6 +37,13 @@ function initBooking(){
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
+  const footer=document.querySelector('footer');
+  if(footer&&!footer.querySelector('.footer-contact')){
+    const links=document.createElement('div');
+    links.className='footer-contact';
+    links.innerHTML='<a href="https://www.instagram.com/snipsnips777/" target="_blank" rel="noopener noreferrer">@snipsnips777</a><a href="mailto:Remnantcutz@gmail.com">Remnantcutz@gmail.com</a>';
+    footer.insertBefore(links,footer.querySelector(':scope > span'));
+  }
   const menu=$('.menu-toggle'),nav=$('.navigation');if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}))}
   loadServices();loadHours();initBooking();
 });
