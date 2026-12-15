@@ -66,6 +66,37 @@ const localParts = (date,time) => {
   return new Date(guess);
 };
 const localDate = date => { const [y,m,d]=date.split('-').map(Number); return new Date(Date.UTC(y,m-1,d,12)); };
+app.get('/api/calendar',async(req,res)=>{
+  try{
+    const days=Math.min(90,Math.max(1,Number.parseInt(req.query.days||'60',10)||60));
+    await expirePending();
+    const today=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    const [y,m,d]=today.split('-').map(Number), first=new Date(Date.UTC(y,m-1,d,12)), last=new Date(first);last.setUTCDate(last.getUTCDate()+days-1);
+    const dateKey=dt=>`${dt.getUTCFullYear()}-${String(dt.getUTCMonth()+1).padStart(2,'0')}-${String(dt.getUTCDate()).padStart(2,'0')}`;
+    const hoursRows=(await pool.query('SELECT * FROM business_hours')).rows, hoursByDay=new Map(hoursRows.map(row=>[row.day_of_week,row]));
+    const settings=(await pool.query('SELECT timezone,minimum_notice_hours,maximum_advance_days FROM business_settings WHERE id=1')).rows[0];
+    const rangeStart=new Date(Date.now()-(36*3600000)),rangeEnd=localParts(dateKey(last),'23:59');
+    const [booked,blocked]=await Promise.all([
+      pool.query("SELECT starts_at,occupied_until FROM appointments WHERE status IN ('pending','confirmed') AND starts_at<$2 AND occupied_until>$1",[rangeStart,rangeEnd]),
+      pool.query('SELECT starts_at,ends_at FROM blocked_times WHERE starts_at<$2 AND ends_at>$1',[rangeStart,rangeEnd])
+    ]);
+    const minStart=new Date(Date.now()+(settings.minimum_notice_hours||12)*3600000),maxDate=new Date(Date.now()+(settings.maximum_advance_days||60)*86400000),available=[];
+    for(let offset=0;offset<days;offset++){
+      const dt=new Date(first);dt.setUTCDate(first.getUTCDate()+offset);const date=dateKey(dt),row=hoursByDay.get(dt.getUTCDay());
+      const windows=row?.is_open?[[row.opening_time,row.closing_time],...(row.second_opening_time?[[row.second_opening_time,row.second_closing_time]]:[])]:[];
+      const slots=[];
+      for(const [open,close] of windows){const spanStart=localParts(date,String(open).slice(0,5)),spanEnd=localParts(date,String(close).slice(0,5));
+        for(let t=spanStart.getTime();t+105*60000<=spanEnd.getTime();t+=15*60000){if(t<minStart.getTime()||t>maxDate.getTime())continue;const end=t+105*60000;
+          if(booked.rows.some(x=>t<new Date(x.occupied_until).getTime()&&end>new Date(x.starts_at).getTime()))continue;
+          if(blocked.rows.some(x=>t<new Date(x.ends_at).getTime()&&end>new Date(x.starts_at).getTime()))continue;
+          const start=new Date(t);slots.push({value:start.toISOString(),label:new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(start)});
+        }
+      }
+      if(slots.length)available.push({date,label:new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'long',day:'numeric'}).format(new Date(`${date}T12:00:00Z`)),slots});
+    }
+    res.json({dates:available});
+  }catch(e){console.error('Calendar lookup failed:',e.message);res.status(503).json({error:'Live availability is temporarily unavailable. Please try again shortly.'})}
+});
 app.get('/api/availability',async(req,res,next)=>{
   try { const date=String(req.query.date||''); if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return res.status(400).json({error:'Choose a valid date'});
     await expirePending();
@@ -123,6 +154,7 @@ app.delete('/api/owner/blocks/:id',auth,async(req,res,next)=>{try{await pool.que
 app.put('/api/owner/services/:id',auth,async(req,res,next)=>{try{const {name,description,startingPrice,isActive,displayOrder}=req.body;const q=await pool.query('UPDATE services SET name=$1,description=$2,starting_price=$3,is_active=$4,display_order=$5 WHERE id=$6 RETURNING *',[String(name||'').slice(0,100),String(description||'').slice(0,1000),Number(startingPrice),Boolean(isActive),Number(displayOrder)||0,req.params.id]);res.json(q.rows[0]||{})}catch(e){next(e)}});
 app.use('/owner', (req,res)=>res.sendFile(path.join(__dirname,'public','owner.html')));
 app.use((err,req,res,next)=>{console.error(err);res.status(err.status||500).json({error:err.status?err.message:'A server error occurred. Please try again.'})});
-app.listen(PORT,async()=>{try{const q=await pool.query('SELECT timezone FROM business_settings WHERE id=1');if(q.rows[0]?.timezone)TZ=q.rows[0].timezone}catch{}console.log(`Remnant Cutz listening on ${PORT}`)});
+if(require.main===module){app.listen(PORT,async()=>{try{const q=await pool.query('SELECT timezone FROM business_settings WHERE id=1');if(q.rows[0]?.timezone)TZ=q.rows[0].timezone}catch{}console.log(`Remnant Cutz listening on ${PORT}`)})}
+module.exports=app;
 
 

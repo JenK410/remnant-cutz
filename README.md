@@ -13,7 +13,7 @@ Requirements: Node.js 20+, PostgreSQL 14+, and permission to install the Postgre
 5. In a separate shell with the same environment, create or reset June's private owner account: `npm run owner:create`. The default owner email is `Remnantcutz@gmail.com`. The command prints a one-time setup link for the owner to choose their first password; the password is stored as a one-way hash. Set `APP_ORIGIN` so the link points at the deployed app. This is an administrative CLI setup; there is no public registration route.
 6. Open `/` for the public site and `/owner` for the private sign-in.
 
-For production, set `NODE_ENV=production`, use HTTPS, set `APP_ORIGIN`, use a managed PostgreSQL service with backups, and configure SMTP variables to enable transactional email. The app sends a request receipt to the customer and an owner alert; it sends owner status changes to the customer. No email is sent until SMTP is configured. SMS, password reset, contact form, and scheduled reminder delivery still need provider integrations before they can be called operational.
+For a public deployment, connect the GitHub repository to Vercel and attach a Neon PostgreSQL database. Configure `DATABASE_URL`, `NODE_ENV=production`, `APP_ORIGIN`, and `BUSINESS_TIMEZONE=America/Chicago` in the Vercel project. The application exports its Express instance for serverless hosting while retaining `npm start` for local use. Configure SMTP variables to enable transactional email. The app sends a request receipt to the customer and an owner alert; it sends owner status changes to the customer. No email is sent until SMTP is configured. SMS, password reset, contact form, and scheduled reminder delivery still need provider integrations before they can be called operational.
 
 ## Scheduling behavior
 
@@ -23,7 +23,7 @@ The dashboard can review requests and change statuses, configure hours and block
 
 ## Static public site
 
-`site/` contains only the public website assets for static hosting. On a static host the appointment form is intentionally disabled and marked as opening soon; no customer information is collected. The server-side booking API and owner dashboard require the Node app plus PostgreSQL and are not part of the static upload.
+`site/` contains the static preview assets. Use the Vercel hosted Express app for live booking: its date picker returns only dates and times that are currently unbooked and fit the business schedule. The GitHub Pages preview does not run the booking API.
 
 ## Deployment configuration still required
 
