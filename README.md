@@ -4,7 +4,7 @@ Responsive public website and PostgreSQL-backed appointment request and owner ma
 
 ## Local setup
 
-Requirements: Node.js 20+, PostgreSQL 14+, and permission to install the PostgreSQL `btree_gist` extension. For an existing database, apply `db/update-business-profile.sql` after the schema to use these current hours and prices, and `db/owner-first-password.sql` to enable one-time password setup.
+Requirements: Node.js 20+, PostgreSQL 14+, and permission to install the PostgreSQL `btree_gist` extension. For an existing database, apply `db/update-business-profile.sql` after the schema to use these current hours and prices, `db/update-custom-booking-settings.sql` to enable custom appointment lengths and buffers, and `db/owner-first-password.sql` to enable one-time password setup.
 
 1. Create a PostgreSQL database named `remnant_cutz`.
 2. Copy `.env.example` to `.env` and set `DATABASE_URL`, the production site origin/timezone.
