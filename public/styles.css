@@ -52,10 +52,10 @@ body{background-color:var(--ink);background-image:linear-gradient(90deg,transpar
 .craft-gallery{padding-top:clamp(76px,10vw,130px);padding-bottom:clamp(76px,10vw,130px)}
 .portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:42px}
 .portfolio-tile{margin:0;min-width:0}
-.portfolio-photo{aspect-ratio:1/1;background-color:#050505;background-repeat:no-repeat;background-size:100% auto}
-.portfolio-braids{background-image:url('/images/portfolio-sources/braids-source.jpg');background-position:center 36%}
-.portfolio-fade{background-image:url('/images/portfolio-sources/texture-source.jpg');background-position:center 11%}
-.portfolio-scissor{background-image:url('/images/portfolio-sources/precision-source.jpg');background-position:center 31%}
+.portfolio-photo{aspect-ratio:1.01/1;background-color:#050505;background-repeat:no-repeat;background-size:114% auto}
+.portfolio-braids{background-image:url('/images/portfolio-sources/braids-source.jpg');background-position:center 33%}
+.portfolio-fade{background-image:url('/images/portfolio-sources/texture-source.jpg');background-position:center 10%}
+.portfolio-scissor{background-image:url('/images/portfolio-sources/precision-source.jpg');background-position:center 28%}
 .portfolio-tile figcaption{display:flex;flex-direction:column;gap:7px;padding:15px 2px 0}
 .portfolio-tile figcaption span{color:var(--gold2);font:8px var(--sans);letter-spacing:.17em}
 .portfolio-tile figcaption b{color:var(--ivory);font:21px var(--serif);font-weight:400}
@@ -74,4 +74,4 @@ body{background-color:var(--ink);background-image:linear-gradient(90deg,transpar
 .footer-contact{display:flex;flex-direction:column;gap:5px;font-size:10px}
 .footer-contact a:first-child{color:var(--gold)}
 .site-footer>span{white-space:nowrap}
-@media(max-width:800px){.brand-standard{margin-top:18px}.brand-standard blockquote{font-size:clamp(23px,5.7vw,33px)}.portfolio-grid{grid-template-columns:1fr;gap:32px;margin-top:30px}.portfolio-photo{aspect-ratio:1.08/1}.portfolio-tile figcaption b{font-size:23px}.instagram-button{margin-top:34px}.about-story{grid-template-columns:1fr;gap:35px}.about-story-visual{width:min(72%,300px)}.site-footer{grid-template-columns:1fr 1fr;gap:22px}.site-footer>span{white-space:normal}.studio-photo{aspect-ratio:204/254}}
+@media(max-width:800px){.brand-standard{margin-top:18px}.brand-standard blockquote{font-size:clamp(23px,5.7vw,33px)}.portfolio-grid{grid-template-columns:1fr;gap:32px;margin-top:30px}.portfolio-photo{aspect-ratio:1.01/1}.portfolio-tile figcaption b{font-size:23px}.instagram-button{margin-top:34px}.about-story{grid-template-columns:1fr;gap:35px}.about-story-visual{width:min(72%,300px)}.site-footer{grid-template-columns:1fr 1fr;gap:22px}.site-footer>span{white-space:normal}.studio-photo{aspect-ratio:204/254}}
