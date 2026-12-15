@@ -106,4 +106,4 @@ body{background:#11100f url('/images/black-gold-marble-royal.png') center top/11
 @media(max-width:800px){body{background-size:900px auto;background-attachment:scroll}}
 
 .regal-brand-banner{line-height:0;background:#050505;border-block:1px solid #d4a72c55;overflow:hidden}
-.regal-brand-banner img{width:100%;max-width:720px;height:auto;margin:0 auto;object-fit:contain}
+.regal-brand-banner img{width:100%;max-width:500px;height:auto;margin:0 auto;object-fit:contain}
