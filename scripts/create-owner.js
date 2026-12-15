@@ -9,22 +9,21 @@ async function main(){
   const rl=readline.createInterface({input,output});
   const name=(await rl.question('Owner display name (default June): ')).trim()||'June';
   const email=((await rl.question('Owner email (default Remnantcutz@gmail.com): ')).trim()||'Remnantcutz@gmail.com').toLowerCase();
-  const password=(await rl.question('New password (16+ characters; leave blank to keep existing): '));rl.close();
+  rl.close();
   if(!/^\S+@\S+\.\S+$/.test(email))throw new Error('Enter a valid email.');
-  if(password && password.length<16)throw new Error('Use a password with at least 16 characters.');
   const pool=new Pool({connectionString:process.env.DATABASE_URL});
   try{
+    const setupToken=crypto.randomBytes(32).toString('base64url');
     const existing=await pool.query('SELECT id,email FROM owner_profiles ORDER BY id LIMIT 1');
     if(existing.rowCount){
-      if(password){const salt=crypto.randomBytes(16),hash=await new Promise((resolve,reject)=>crypto.scrypt(password,salt,64,(e,k)=>e?reject(e):resolve(k)));await pool.query('UPDATE owner_profiles SET name=$1,email=$2,password_hash=$3 WHERE id=$4',[name,email,`${salt.toString('hex')}:${hash.toString('hex')}`,existing.rows[0].id])}
-      else await pool.query('UPDATE owner_profiles SET name=$1,email=$2 WHERE id=$3',[name,email,existing.rows[0].id]);
+      await pool.query("UPDATE owner_profiles SET name=$1,email=$2,password_hash=NULL,setup_token_hash=$3,setup_token_expires_at=now()+interval '24 hours' WHERE id=$4",[name,email,crypto.createHash('sha256').update(setupToken).digest('hex'),existing.rows[0].id]);
     } else {
-      if(!password)throw new Error('No owner account exists yet. Set a password of at least 16 characters to create it.');
-      const salt=crypto.randomBytes(16),hash=await new Promise((resolve,reject)=>crypto.scrypt(password,salt,64,(e,k)=>e?reject(e):resolve(k)));
-      await pool.query('INSERT INTO owner_profiles(name,email,password_hash) VALUES($1,$2,$3)',[name,email,`${salt.toString('hex')}:${hash.toString('hex')}`]);
+      await pool.query("INSERT INTO owner_profiles(name,email,password_hash,setup_token_hash,setup_token_expires_at) VALUES($1,$2,NULL,$3,now()+interval '24 hours')",[name,email,crypto.createHash('sha256').update(setupToken).digest('hex')]);
     }
     await pool.query('UPDATE notification_settings SET owner_email=$1 WHERE id=1',[email]);
-    console.log(`Owner account ready for ${email}.`)
+    const origin=(process.env.APP_ORIGIN||'http://localhost:3000').replace(/\/$/,'');
+    console.log(`Owner account ready for ${email}. Share this one-time password setup link with the owner:`);
+    console.log(`${origin}/owner?setup=${setupToken}`);
   }finally{await pool.end()}
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1});

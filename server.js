@@ -35,13 +35,23 @@ app.post('/api/login', async(req,res,next)=>{
   try { const ip=req.ip, entry=loginAttempts.get(ip)||{n:0,until:0}; if(entry.until>Date.now()) return res.status(429).json({error:'Too many attempts. Try again later.'});
     const email=String(req.body.email||'').trim().toLowerCase(), password=String(req.body.password||'');
     const u=await pool.query('SELECT id,email,name,password_hash FROM owner_profiles WHERE email=$1',[email]);
-    const valid=u.rowCount && await new Promise(resolve=>crypto.scrypt(password,Buffer.from(u.rows[0].password_hash.split(':')[0],'hex'),64,(e,key)=>resolve(!e&&crypto.timingSafeEqual(key,Buffer.from(u.rows[0].password_hash.split(':')[1],'hex')))));
+    const valid=u.rowCount && u.rows[0].password_hash && await new Promise(resolve=>crypto.scrypt(password,Buffer.from(u.rows[0].password_hash.split(':')[0],'hex'),64,(e,key)=>resolve(!e&&crypto.timingSafeEqual(key,Buffer.from(u.rows[0].password_hash.split(':')[1],'hex')))));
     if(!valid){entry.n++; if(entry.n>=6){entry.n=0;entry.until=Date.now()+15*60*1000;} loginAttempts.set(ip,entry); return res.status(401).json({error:'Email or password is incorrect'});}
     loginAttempts.delete(ip); const token=crypto.randomBytes(32).toString('base64url'), csrf=crypto.randomBytes(24).toString('base64url');
     await pool.query('INSERT INTO sessions(token_hash,owner_id,csrf_token,expires_at) VALUES($1,$2,$3,now()+interval \'12 hours\')',[sha(token),u.rows[0].id,csrf]);
     res.setHeader('Set-Cookie',`rc_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200${req.secure||process.env.NODE_ENV==='production'?'; Secure':''}`);
     res.json({name:u.rows[0].name,csrf});
   } catch(e){next(e)}
+});
+app.post('/api/owner/setup-password',async(req,res,next)=>{
+  try{
+    const email=String(req.body.email||'').trim().toLowerCase(),token=String(req.body.token||''),password=String(req.body.password||'');
+    if(!/^\S+@\S+\.\S+$/.test(email)||token.length<32||password.length<16)return res.status(400).json({error:'Enter the owner email, setup link, and a password with at least 16 characters.'});
+    const salt=crypto.randomBytes(16),hash=await new Promise((resolve,reject)=>crypto.scrypt(password,salt,64,(e,k)=>e?reject(e):resolve(k)));
+    const updated=await pool.query('UPDATE owner_profiles SET password_hash=$1,setup_token_hash=NULL,setup_token_expires_at=NULL WHERE email=$2 AND setup_token_hash=$3 AND setup_token_expires_at>now() RETURNING id',[`${salt.toString('hex')}:${hash.toString('hex')}`,email,sha(token)]);
+    if(!updated.rowCount)return res.status(400).json({error:'This setup link is invalid or already used. Ask the site owner for a new link.'});
+    await pool.query('DELETE FROM sessions WHERE owner_id=$1',[updated.rows[0].id]);res.json({ok:true,message:'Password saved. You can now sign in.'});
+  }catch(e){next(e)}
 });
 app.post('/api/logout',auth,async(req,res,next)=>{try{await pool.query('DELETE FROM sessions WHERE token_hash=$1',[sha(cookie(req))]);res.setHeader('Set-Cookie','rc_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');res.json({ok:true})}catch(e){next(e)}});
 app.get('/api/session',auth,(req,res)=>res.json({name:req.owner.name,csrf:req.owner.csrf_token}));

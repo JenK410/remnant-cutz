@@ -17,7 +17,8 @@ ON CONFLICT(id) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS owner_profiles (
   id bigserial PRIMARY KEY, email text UNIQUE NOT NULL, name text NOT NULL,
-  password_hash text NOT NULL, created_at timestamptz NOT NULL DEFAULT now()
+  password_hash text, setup_token_hash text, setup_token_expires_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash text PRIMARY KEY, owner_id bigint NOT NULL REFERENCES owner_profiles(id) ON DELETE CASCADE,
