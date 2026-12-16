@@ -33,8 +33,10 @@ CREATE TABLE IF NOT EXISTS business_settings (
   buffer_minutes integer NOT NULL DEFAULT 15 CHECK (buffer_minutes BETWEEN 0 AND 120),
   minimum_notice_hours integer NOT NULL DEFAULT 12, maximum_advance_days integer NOT NULL DEFAULT 60,
   pending_expiration_minutes integer NOT NULL DEFAULT 1440,
+  booking_enabled boolean NOT NULL DEFAULT true,
   policy text NOT NULL DEFAULT 'Appointment requests are reviewed by Jun. Your time is reserved once confirmed. Please provide notice if you need to cancel.'
 );
+ALTER TABLE business_settings ADD COLUMN IF NOT EXISTS booking_enabled boolean NOT NULL DEFAULT true;
 ALTER TABLE business_settings DROP CONSTRAINT IF EXISTS business_settings_appointment_duration_check;
 ALTER TABLE business_settings DROP CONSTRAINT IF EXISTS business_settings_buffer_minutes_check;
 ALTER TABLE business_settings ADD CONSTRAINT business_settings_appointment_duration_check CHECK (appointment_duration BETWEEN 15 AND 240);

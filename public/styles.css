@@ -137,3 +137,5 @@ footer a{color:var(--ivory)}
 .hero h1{font-size:clamp(48px,7.2vw,110px);line-height:1.02}
 .hero h1 em{margin-left:0}
 @media(max-width:760px){.hero h1{font-size:clamp(36px,13vw,76px)}}
+
+.booking-paused-notice{grid-column:1/-1;padding:22px 24px;border:1px solid var(--line);border-left:2px solid var(--gold2);background:#171511;color:var(--ivory)}.booking-paused-notice b{font:22px var(--serif);color:var(--gold)}.booking-paused-notice p{margin:8px 0 0;color:var(--muted)}
